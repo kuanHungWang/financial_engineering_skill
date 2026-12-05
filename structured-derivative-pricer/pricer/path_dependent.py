@@ -410,23 +410,23 @@ class PathDependentLeg(_PeriodLeg):
         pay = np.empty((len(run), n))
         hist = {k: np.empty((len(run), n)) for k in spec.state}
         for j, q in enumerate(run):
-            env = {name: x[name][j] for name in x}
-            env.update({name: par[name][j] for name in par})
-            env.update(tau=q.tau, period=float(q.i), n_periods=float(len(allp)),
+            scope = {name: x[name][j] for name in x}
+            scope.update({name: par[name][j] for name in par})
+            scope.update(tau=q.tau, period=float(q.i), n_periods=float(len(allp)),
                        is_first=float(q.i == 0), is_last=float(q.i == len(allp) - 1))
-            env.update(state)
+            scope.update(state)
             for name, e in defines:
-                env[name] = e(env)
-            new = {name: np.array(np.broadcast_to(e(env), (n,))) for name, e in evolves}
-            env.update(new)
-            pay[j] = np.broadcast_to(payoff(env, state), (n,))
+                scope[name] = e(scope)
+            new = {name: np.array(np.broadcast_to(e(scope), (n,))) for name, e in evolves}
+            scope.update(new)
+            pay[j] = np.broadcast_to(payoff(scope, state), (n,))
             for name, value in [(f"state.{k}.evolve", new[k]) for k in new] + [("payoff", pay[j])]:
                 bad = ~np.isfinite(value)
                 if bad.any():
                     # a define may be non-finite where a where()/min()/max() masks it, so it is only named here,
                     # as the likely cause, when a state or the payoff it feeds is non-finite on the same paths
                     causes = [f"define.{d}" for d, _ in defines if not np.isfinite(
-                        np.broadcast_to(env[d], (n,))[bad]).all()]
+                        np.broadcast_to(scope[d], (n,))[bad]).all()]
                     raise FloatingPointError(f"{path}.{name}: non-finite value in the period {q.start}..{q.end} on "
                                              f"{int(bad.sum())} path(s) (division by zero, log or sqrt of a negative "
                                              "number?)" + (f"; non-finite on those paths: {causes}" if causes else ""))
