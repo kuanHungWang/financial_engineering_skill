@@ -6,7 +6,7 @@
   },
   "plugins": [
     {
-      "name": "financial-engineering",
+      "name": "derivatives-pricing",
       "source": "./",
       "description": "Price vanilla, exotic and structured derivatives from a YAML spec on a pre-built QuantLib engine, and write SR 11-7 style validation reports."
     }

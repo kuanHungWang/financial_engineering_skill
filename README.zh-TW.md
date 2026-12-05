@@ -28,7 +28,7 @@ AI 即可自動選擇適配的模型元件，如 model、curve、calibration、p
 
 ```text
 /plugin marketplace add kuanHungWang/financial_engineering_skill
-/plugin install financial-engineering@financial-engineering-skill
+/plugin install derivatives-pricing@financial-engineering-skill
 ```
 
 或在 shell 中執行相同操作：
@@ -38,10 +38,10 @@ claude plugin marketplace add kuanHungWang/financial_engineering_skill
 ```
 
 ```bash
-claude plugin install financial-engineering@financial-engineering-skill
+claude plugin install derivatives-pricing@financial-engineering-skill
 ```
 
-重新啟動 Claude Code（或執行 `/reload-plugins`）後，skill 會以 `financial-engineering:structured-derivative-pricer`
+重新啟動 Claude Code（或執行 `/reload-plugins`）後，skill 會以 `derivatives-pricing:structured-derivative-pricer`
 出現；當你要求評價商品時，Claude 會自動使用它。之後要更新到新版本：
 
 ```bash
@@ -49,7 +49,7 @@ claude plugin marketplace update financial-engineering-skill
 ```
 
 ```bash
-claude plugin update financial-engineering@financial-engineering-skill
+claude plugin update derivatives-pricing@financial-engineering-skill
 ```
 
 ### 方式二：複製 skill 資料夾

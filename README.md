@@ -29,7 +29,7 @@ In Claude Code, add this repository as a marketplace and install the plugin:
 
 ```text
 /plugin marketplace add kuanHungWang/financial_engineering_skill
-/plugin install financial-engineering@financial-engineering-skill
+/plugin install derivatives-pricing@financial-engineering-skill
 ```
 
 Or the same from your shell:
@@ -39,11 +39,11 @@ claude plugin marketplace add kuanHungWang/financial_engineering_skill
 ```
 
 ```bash
-claude plugin install financial-engineering@financial-engineering-skill
+claude plugin install derivatives-pricing@financial-engineering-skill
 ```
 
 Restart Claude Code (or run `/reload-plugins`). The skill appears as
-`financial-engineering:structured-derivative-pricer`, and Claude uses it on its own when you ask to price a product.
+`derivatives-pricing:structured-derivative-pricer`, and Claude uses it on its own when you ask to price a product.
 To get a newer version later:
 
 ```bash
@@ -51,7 +51,7 @@ claude plugin marketplace update financial-engineering-skill
 ```
 
 ```bash
-claude plugin update financial-engineering@financial-engineering-skill
+claude plugin update derivatives-pricing@financial-engineering-skill
 ```
 
 ### Option 2: copy the skill folder
