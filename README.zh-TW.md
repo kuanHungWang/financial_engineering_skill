@@ -67,7 +67,7 @@ mkdir -p ~/.claude/skills && cp -R financial_engineering_skill/structured-deriva
 ```
 
 若只想用於單一專案，改複製到該專案的 `.claude/skills/` 資料夾。若希望 `git pull` 就能更新 skill，
-也可以改用符號連結（`ln -s`）。
+也可以改用符號連結（symlink）。
 
 ### 方式三：其他 agent
 
