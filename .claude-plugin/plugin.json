@@ -1,6 +1,7 @@
 {
-  "name": "financial-engineering",
-  "displayName": "Financial Engineering",
+  "name": "derivatives-pricing",
+  "displayName": "Derivatives Pricing & Validation",
+  "version": "1.0.0",
   "description": "Price vanilla, exotic and structured derivatives from a YAML spec on a pre-built QuantLib engine, and write SR 11-7 style validation reports.",
   "author": {
     "name": "Kuanhung Wang"

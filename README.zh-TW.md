@@ -28,7 +28,7 @@ AI 即可自動選擇適配的模型元件，如 model、curve、calibration、p
 
 ```text
 /plugin marketplace add kuanHungWang/financial_engineering_skill
-/plugin install financial-engineering@financial-engineering-skill
+/plugin install derivatives-pricing@financial-engineering-skill
 ```
 
 或在 shell 中執行相同操作：
@@ -38,10 +38,10 @@ claude plugin marketplace add kuanHungWang/financial_engineering_skill
 ```
 
 ```bash
-claude plugin install financial-engineering@financial-engineering-skill
+claude plugin install derivatives-pricing@financial-engineering-skill
 ```
 
-重新啟動 Claude Code（或執行 `/reload-plugins`）後，skill 會以 `financial-engineering:structured-derivative-pricer`
+重新啟動 Claude Code（或執行 `/reload-plugins`）後，skill 會以 `derivatives-pricing:structured-derivative-pricer`
 出現；當你要求評價商品時，Claude 會自動使用它。之後要更新到新版本：
 
 ```bash
@@ -49,7 +49,7 @@ claude plugin marketplace update financial-engineering-skill
 ```
 
 ```bash
-claude plugin update financial-engineering@financial-engineering-skill
+claude plugin update derivatives-pricing@financial-engineering-skill
 ```
 
 ### 方式二：複製 skill 資料夾
@@ -189,6 +189,21 @@ inverse floater TARN、含 lockout 的 SOFR FRN、庫存交易的 range accrual 
 本 skill 透過 [QuantLib](https://www.quantlib.org/) 作為評價引擎，以 QuantLib 提供的曲線、營業日曆、計息基礎、
 市場慣例、指標利率（`Sofr`、`Euribor`、`EuriborSwapIsdaFixA` 等）、隨機過程與模型校準，以及封閉解計算器為基礎，
 建構一個評價計算器封裝層，透過 factory design pattern 與積木堆疊式工作流，直接一個指令定義、串接各元件。
+
+---
+
+## 外掛會執行、寫入與傳送什麼
+
+所有運算都在本機執行。本外掛沒有 hooks、沒有 MCP server、沒有遙測，也不會把你的交易條件、市場資料或結果傳到任何地方。
+
+- **網路：** 唯一的網路存取是首次建立 Python 環境：`scripts/setup.sh` 會建立 `<skill_dir>/.venv`，並透過 `uv` 或 `pip`
+  從 PyPI 安裝 `requirements.txt` 內的套件（QuantLib、pydantic、PyYAML、NumPy、pandas、pytest）。程式碼其餘部分不會開啟任何網路連線。
+- **子行程：** `scripts/report.py` 會執行內建測試套件（`python -m pytest <skill_dir>/tests`），以及 `git rev-parse`
+  以在驗證報告中記錄引擎的 commit。`scripts/export_engine.py` 會執行 `git` 記錄來源 commit，並以子行程執行評價器來檢查匯出的副本。
+  `requirements.txt` 含有 `pytest` 即是為此。
+- **寫入的檔案：** 評價結果輸出在終端機。`report.py` 會把 `evidence.json` 與 `materials.md` 寫入你指定的輸出資料夾。
+  `export_engine.py` 會把一份獨立的引擎副本寫入你指定的目的資料夾，且僅在檢查全部通過後才會取代。本外掛不會變更 Claude 的權限設定。
+- **個人資料：** 本外掛不會讀取、儲存或傳送個人資料，只會讀取你指定的交易、市場與定價（fixing）檔案。
 
 ---
 

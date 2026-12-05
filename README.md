@@ -29,7 +29,7 @@ In Claude Code, add this repository as a marketplace and install the plugin:
 
 ```text
 /plugin marketplace add kuanHungWang/financial_engineering_skill
-/plugin install financial-engineering@financial-engineering-skill
+/plugin install derivatives-pricing@financial-engineering-skill
 ```
 
 Or the same from your shell:
@@ -39,11 +39,11 @@ claude plugin marketplace add kuanHungWang/financial_engineering_skill
 ```
 
 ```bash
-claude plugin install financial-engineering@financial-engineering-skill
+claude plugin install derivatives-pricing@financial-engineering-skill
 ```
 
 Restart Claude Code (or run `/reload-plugins`). The skill appears as
-`financial-engineering:structured-derivative-pricer`, and Claude uses it on its own when you ask to price a product.
+`derivatives-pricing:structured-derivative-pricer`, and Claude uses it on its own when you ask to price a product.
 To get a newer version later:
 
 ```bash
@@ -51,7 +51,7 @@ claude plugin marketplace update financial-engineering-skill
 ```
 
 ```bash
-claude plugin update financial-engineering@financial-engineering-skill
+claude plugin update derivatives-pricing@financial-engineering-skill
 ```
 
 ### Option 2: copy the skill folder
@@ -205,6 +205,27 @@ counts, market conventions, rate indices (`Sofr`, `Euribor`, `EuriborSwapIsdaFix
 model calibration, and closed-form engines that QuantLib provides, it builds a pricing wrapper layer. Through the
 factory design pattern and a building-block workflow, a single command defines the components and chains them
 together.
+
+---
+
+## What the plugin runs, writes and sends
+
+Everything runs locally. The plugin has no hooks, no MCP servers and no telemetry, and it never sends your trade
+terms, market data or results anywhere.
+
+- **Network.** The only network access is the one-time Python environment setup: `scripts/setup.sh` creates
+  `<skill_dir>/.venv` and installs the packages in `requirements.txt` (QuantLib, pydantic, PyYAML, NumPy, pandas,
+  pytest) from PyPI, through `uv` or `pip`. Nothing else in the code opens a network connection.
+- **Subprocesses.** `scripts/report.py` runs the bundled test suite (`python -m pytest <skill_dir>/tests`) and
+  `git rev-parse` to record the engine's commit in a validation report. `scripts/export_engine.py` runs `git`
+  to record the source commit, and runs the pricer in a child process to check an exported copy. `pytest` is in
+  `requirements.txt` for this reason.
+- **Files written.** Pricing prints to the terminal. `report.py` writes `evidence.json` and `materials.md` to the
+  output folder you choose. `export_engine.py` writes a self-contained copy of the engine to the destination
+  folder you choose, and replaces it only after its checks pass. The plugin does not change Claude's permission
+  settings.
+- **Personal data.** The plugin does not read, store or transmit personal data. It reads only the trade, market
+  and fixing files you point it to.
 
 ---
 
