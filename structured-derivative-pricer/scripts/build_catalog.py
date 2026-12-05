@@ -2,7 +2,7 @@
 """Refresh the component reference in docs/index.html from the pricer's live catalog.
 
     PY=$(structured-derivative-pricer/scripts/setup.sh)
-    $PY docs/build_catalog.py
+    $PY structured-derivative-pricer/scripts/build_catalog.py
 
 The catalog is the same JSON `price.py catalog` prints. It is embedded between the
 CATALOG:BEGIN / CATALOG:END markers, so the page stays a single static file that opens offline.
@@ -14,12 +14,12 @@ import re
 import sys
 from pathlib import Path
 
-DOCS = Path(__file__).resolve().parent
-sys.path.insert(0, str(DOCS.parent / "structured-derivative-pricer"))
+SKILL = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(SKILL))
 
 from pricer import catalog  # noqa: E402
 
-PAGE = DOCS / "index.html"
+PAGE = SKILL.parent / "docs" / "index.html"   # a repo checkout; the page is not part of the plugin
 BLOCK = re.compile(r"(<!-- CATALOG:BEGIN -->).*?(<!-- CATALOG:END -->)", re.S)
 
 

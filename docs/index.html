@@ -794,7 +794,7 @@ rates:                        # fixings by name; a rate observable reads its fix
 <section id="reference">
   <h2>Component reference</h2>
   <p>Every component type with its fields, defaults and allowed values. This section is generated from the code, the
-  same data as <code>price.py catalog</code>; refresh it with <code>$PY docs/build_catalog.py</code> after changing a component.</p>
+  same data as <code>price.py catalog</code>; refresh it with <code>$PY structured-derivative-pricer/scripts/build_catalog.py</code> after changing a component.</p>
   <input class="search" id="ref-search" type="search" placeholder="Filter: e.g. barrier, lockout, notional" aria-label="Filter components">
   <div class="tabs" id="ref-tabs" role="group" aria-label="Component kind"></div>
   <div id="ref-list"><p class="empty">The component reference needs JavaScript.</p></div>
@@ -867,7 +867,7 @@ rates:                        # fixings by name; a rate observable reads its fix
   // ---- component reference, rendered from the embedded catalog
   var dataEl = document.getElementById("catalog-data");
   var list = document.getElementById("ref-list");
-  if (!dataEl) { list.innerHTML = '<p class="empty">Catalog not embedded yet. Run <code>$PY docs/build_catalog.py</code>.</p>'; return; }
+  if (!dataEl) { list.innerHTML = '<p class="empty">Catalog not embedded yet. Run <code>$PY structured-derivative-pricer/scripts/build_catalog.py</code>.</p>'; return; }
   var CAT = JSON.parse(dataEl.textContent);
   var KIND_LABEL = {curve: "curve", vol: "vol", swaption_vol: "swaption vol", schedule: "schedule", model: "model",
                     observable: "observable", leg: "leg", condition: "condition", event: "event", analytic: "closed form"};
