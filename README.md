@@ -208,6 +208,27 @@ together.
 
 ---
 
+## What the plugin runs, writes and sends
+
+Everything runs locally. The plugin has no hooks, no MCP servers and no telemetry, and it never sends your trade
+terms, market data or results anywhere.
+
+- **Network.** The only network access is the one-time Python environment setup: `scripts/setup.sh` creates
+  `<skill_dir>/.venv` and installs the packages in `requirements.txt` (QuantLib, pydantic, PyYAML, NumPy, pandas,
+  pytest) from PyPI, through `uv` or `pip`. Nothing else in the code opens a network connection.
+- **Subprocesses.** `scripts/report.py` runs the bundled test suite (`python -m pytest <skill_dir>/tests`) and
+  `git rev-parse` to record the engine's commit in a validation report. `scripts/export_engine.py` runs `git`
+  to record the source commit, and runs the pricer in a child process to check an exported copy. `pytest` is in
+  `requirements.txt` for this reason.
+- **Files written.** Pricing prints to the terminal. `report.py` writes `evidence.json` and `materials.md` to the
+  output folder you choose. `export_engine.py` writes a self-contained copy of the engine to the destination
+  folder you choose, and replaces it only after its checks pass. The plugin does not change Claude's permission
+  settings.
+- **Personal data.** The plugin does not read, store or transmit personal data. It reads only the trade, market
+  and fixing files you point it to.
+
+---
+
 ## Disclaimer
 
 This project is for research and educational purposes only. It is not investment, financial, legal or tax
